@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-center">🎓 Tus Materias</h1>
+
+{% set semestres = {1:"Primer",2:"Segundo",3:"Tercero",4:"Cuarto",5:"Quinto",6:"Sexto"} %}
+
+{% for s, nombre in semestres.items() %}
+<h2 class="titulo-semestre">{{ nombre }}</h2>
+
+<div class="row">
+
+{% for m in materias %}
+{% if m[2] == s %}
+
+<div class="col-md-3">
+<div class="card p-3 mb-3 text-center tarjeta-materia" data-color="{{ m[3] }}">
+
+<h5>{{ m[1] }}</h5>
+
+<div class="progress mt-2">
+<div class="progress-bar bg-success barra-progreso" data-width="{{ m[4] }}">
+{{ m[4] }}%
+</div>
+</div>
+
+<a href="/materia/{{ m[0] }}" class="btn btn-entrar mt-2">Entrar</a>
+
+</div>
+</div>
+
+{% endif %}
+{% endfor %}
+
+</div>
+{% endfor %}
+
+<script>
+document.querySelectorAll('.tarjeta-materia').forEach(card => {
+    card.style.backgroundColor = card.dataset.color;
+});
+
+document.querySelectorAll('.barra-progreso').forEach(bar => {
+    bar.style.width = bar.dataset.width + "%";
+});
+</script>
+
+{% endblock %}

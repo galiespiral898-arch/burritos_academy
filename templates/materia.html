@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Material</h2>
+
+<a href="{{link}}" target="_blank" class="btn btn-success">Abrir Drive</a>
+
+<h3 class="mt-3">Progreso: {{progreso}}%</h3>
+
+<form method="POST" action="/progreso/{{materia_id}}">
+<select name="p1" class="form-control mt-2">
+<option value="20">Sí vi el tema</option>
+<option value="0">No</option>
+</select>
+
+<select name="p2" class="form-control mt-2">
+<option value="30">Entendí</option>
+<option value="0">No</option>
+</select>
+
+<select name="p3" class="form-control mt-2">
+<option value="50">Puedo explicarlo</option>
+<option value="0">No</option>
+</select>
+
+<button class="btn btn-primary mt-3">Guardar</button>
+</form>
+
+{% endblock %} 
